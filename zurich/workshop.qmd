@@ -1,0 +1,911 @@
+---
+title: "<span style='font-size:1.0em; font-weight: 600;'>Embracing weak inference in GIScience</span>"
+# subtitle: "<span style='font-size:2.3em; font-weight: 700;'>Statistical practice</span><br><span style='color:#525252; font-size:1.2em; font-weight: 500;'><br>6th October 2026</span>"
+subtitle: "<span style='color:#525252; font-size:1.2em; font-weight: 400;'>6th October 2026</span>"
+format: 
+   revealjs:
+     transition: fade
+     theme: theme/slides-theme.scss
+     css: theme/style.css
+     footer: 'Roger Beecham | School of Geography'
+     mainfont: Jost
+     logo: ""
+---
+
+```{=html}
+<style>
+.flushright {
+   text-align: right;
+}
+</style>
+```
+
+
+![](img/stats19_form.png){.absolute top=10 left=0 width="50%"} 
+
+![](img/stats19_2.png){.absolute top=30 left=600 width="40%"} 
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+Starting point
+Every crash 
+Many variables
+With DfT set of high-level ambitions :
+Pedestrian and cycle casualties
+LA monitoring and evaluating crash rates 
+
+Identified numerous interesting and complex patterns from exploring data. But ones that we have varying confidence in due to uncertainty around:
+
+dataset (collection)
+techniques and reporting
+
+So quite difficult to claim knowledge -- or to know where to stop in our exploratory analysis.
+
+
+:::
+
+---
+
+# {style="font-size: 2.5em; font-weight: 500" data-background-color="#f0f0f0" color="#252525"}
+
+
+Weak inference in geographical analysis 
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+Typical in a lot of Data Science-type work, certainly in geography, where repurposing data for analysis
+
+:::
+
+
+---
+
+##
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Weak inference<br> in geographical analysis
+:::
+
+<br>
+
+> The **replication** of spatial analysis is **complicated by the number of choices** that must be made during spatial analysis and the **wide range of alternatives** that could be reasonably pursued.
+>
+> Kedron et al., 2021
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+analysis space is wide --
+looking at complex spatial processes where inferences are made about multiple features concurrently
+
+:::
+
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 600;"}
+Weak inference<br> in geographical analysis
+:::
+
+
+<br>
+
+
+> The techniques of statistical inference have their origins in the work of [...] experimental psychologists, where research is often conducted on **samples** of individuals [...] that have been **drawn** [...] **independently from larger populations**. These techniques then allow inferences to be made about the larger population — in short, to **generalize away from the sample**.
+> 
+> Nelson et al., 2022
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+Also the case that protocols for making statistical inference envisaged for very different situations.
+
+
+:::
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Weak inference<br> in geographical analysis
+:::
+
+
+<br>
+
+> [I]t is common in GIScience for research to deal not with a randomly chosen sample but with **the entire available set**: all of the counties in the United States, for example, or all of the census tracts in a city. In such situations **it is difficult to conceive of a larger population, difficult to see the set as randomly chosen from it, and difficult therefore to generalize away from the study**.
+>
+> Nelson et al., 2022
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+Also the case that protocols for making statistical inference envisaged for very different situations.
+
+and so where there is not agreed/accepted technique -- making inferential claims
+
+:::
+
+---
+
+
+
+<br> > Explore <br> > Pre-register <br> > Test
+
+![](img/science_reform_paper.png){.absolute top=50 left=300 width="55%"}
+
+
+<!-- > 1 Reproducibility is the cornerstone of science -->
+<!-- > -->
+<!-- > 2 Using data more than once invalidates statistical inference -->
+<!-- > -->
+<!-- > 3 Exploratory research uses 'wonky' statistics -->
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+At the time, increasingly in quantitative social science, there was and is a zeitgeist around scientific reform.
+
+Presribed recipe for doing analysis:
+
+Exploratory > Pre-register ? Test
+
+
+Had a draft pre-registration report/proposal looking at autobesity and injury severity -- but this didn't get far. 
+
+Essentially because our exploratory analysis threw up so many things that undermined our initial plans 
+-- generated findings that at a high-level would look compelling (p-values etc.), but when properly scrutinised would fall apart
+
+:::
+
+---
+
+
+::: {.columns}
+
+
+::: {style="font-size: 80%; text-align: right"}
+
+<br><br><br><br><br><br><br><br><br>
+
+**Claims of Scientific Reform** (contested in this paper) <br>
+Reproducibility is the cornerstone of, or demarcation of science <br>
+Using data more than once invalidates statistical inference <br>
+Exploratory research uses 'wonky' statistics
+
+:::
+
+
+
+![](img/science_reform_paper.png){.absolute top=0 left=0 width="35%"}
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+::: {.notes}
+
+
+
+This paper questions whether tenets of science reform necessarily lead to defensible science.
+
+If exploratory analysis is limited and shallow, then can end up testing poorly specified null hypotheses. 
+
+Argue for expand role of exploratory research -- 
+
+:::
+
+---
+
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+::: {style="font-size: 85%"}
+
+<br><br>
+
+> Exploratory research **needs rigor** to serve its intended aim of **facilitating scientific discovery**. Whichever method is selected [...] it needs to be implemented rigorously to **maximize the probability of true discoveries while minimizing the probability of false discoveries**.
+> 
+> Devezer et al. 2021
+
+:::
+
+:::
+
+
+![](img/science_reform_paper.png){.absolute top=0 left=650 width="35%"}
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+
+Argue for expand role of exploratory research -- 
+
+:::
+
+
+
+---
+
+
+![](img/challenges_eda.png){.absolute top=10 left=300 width="47%"}
+
+![](img/harvard_challenges_eda.png){.absolute top=0 left=0 width="25%"}
+
+<br><br><br><br><br><br><br>
+
+
+::: {style="font-size: 0.8em;"}
+
+> EDA is often thought of as an alternative to model-based statistical analysis, but once we think of **graphs as comparisons to models**, it makes sense that **the amount we've learned increases with the complexity of the model being compared to**.
+>
+> Hullman and Gelman 2021
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+
+
+EDA and *visual* data analysis *is* model building:
+
+* whenever we look at a graphic we are (implicitly) thinking about a data generating process and making inferences.
+
+* graphics invite us to form comparisons and expectations -- and characterising variation from those expectations.
+
+* that looking at graphics encourages to think in a model-based way 
+
+ 
+
+:::
+
+
+
+
+---
+
+
+
+![](img/analysis1.png){.absolute top=80 left=450 width="55%"}
+![](img/analysis2.png){.absolute top=350 left=450 width="51%"}
+
+
+![](img/ga_twitter.png){.absolute top=0 left=0 width="40%"}
+
+
+::: footer
+&nbsp;
+:::
+
+
+::: {.notes}
+
+**Demonstrating** how we do scientific exploration in a way that is:
+
+* structured (that acknowledges important branching points and makes careful decisions on what to persue)
+* that uses theory, heuristics -- and models -- to support interpretion 
+* that uses statistical techniques de-emphasises / discourages spurious disovery.
+* that considers *coverage* -- how likely are dominant effects likely to hold? how sensitive are they to noise?
+
+:::
+
+---
+
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Framework for visual data analysis
+:::
+
+![](img/framework.png){.absolute top=100 left=150 width="85%"}
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Abstract + Relate
+:::
+
+
+![](img/framework_p1_sparse.png){.absolute top=80 left=20 width="35%"}
+
+
+![](img/analysis1_p1.png){.absolute top=90 left=450 width="55%"}
+![](img/analysis2_p1.png){.absolute top=330 left=450 width="53%"}
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Model + Residual
+:::
+
+
+![](img/framework_p2_sparse.png){.absolute top=80 left=20 width="35%"}
+
+
+![](img/analysis1_p2.png){.absolute top=90 left=450 width="55%"}
+![](img/analysis2_p2.png){.absolute top=330 left=470 width="53%"}
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Infer + Check
+:::
+
+
+![](img/framework_p3_sparse.png){.absolute top=80 left=20 width="35%"}
+
+
+![](img/analysis2.png){.absolute top=170 left=450 width="55%"}
+
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+# {style="font-size: 2.2em; font-weight: 500" data-background-color="#f0f0f0" color="#252525"}
+
+
+Data-driven science is<br>
+learning from models
+
+
+::: footer
+&nbsp;
+:::
+
+
+::: {.notes}
+
+The way that we look at models is different in Geography :
+
+> rather than looking at global means / fit 
+
+> where in the distribution do we see difference from expectation...
+:::
+
+
+
+---
+
+# {style="font-size: 2.2em; font-weight: 500" data-background-color="#f0f0f0" color="#252525"}
+
+
+::: {style="font-size: 50%; color: #252525"}
+~~Data-driven science is~~<br>
+~~learning from models~~
+:::
+
+Data driven science is<br> 
+learning **stories** from models
+
+::: footer
+&nbsp;
+:::
+
+
+::: {.notes}
+
+That approach naturally lends itself to storytelling...
+:::
+
+
+
+---
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Model + Residual
+:::
+
+
+![](img/framework_p2_sparse.png){.absolute top=80 left=20 width="35%"}
+
+
+![](img/analysis1_p2.png){.absolute top=90 left=450 width="55%"}
+![](img/analysis2_p2.png){.absolute top=330 left=470 width="53%"}
+
+
+
+::: footer
+&nbsp;
+:::
+---
+
+
+::: {style="text-align: right; font-size: 1.2em; font-weight: 500;"}
+Model + Residual
+:::
+
+
+![](img/framework_p2_sparse.png){.absolute top=80 left=20 width="35%"}
+
+
+![](img/analysis1_p2.png){.absolute top=90 left=450 width="55%"}
+![](img/analysis2_p2.png){.absolute top=330 left=470 width="53%"}
+
+
+
+
+
+![](img/eugeni.png){.absolute top=130 left=80 width="70%" style="transform: rotate(8deg); box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+::: footer
+&nbsp;
+:::
+
+
+::: {.notes}
+
+Using graphics to help struture this model-based thinking...
+:::
+
+---
+
+<br><br>
+
+::: {.column width="80%"}
+
+![](img/freqs_imd.png){fig-align="center"}
+
+::: {style="position: absolute; left: 58%; top: 4%; width: 38%; height: 85%; background: #ffffff;"}
+:::
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+::: {.notes}
+
+Using graphics to help struture this model-based thinking...
+:::
+
+---
+
+
+
+<br><br>
+
+::: {.column width="80%"}
+
+::: {style="position: relative;"}
+![](img/freqs_imd.png){fig-align="center"}
+
+::: {style="position: absolute; left: 31%; top: 4%; width: 38%; height: 85%; border: 1px dashed #252525; border-radius: 5px;"}
+:::
+:::
+
+:::
+
+::: {.notes}
+
+Using graphics to help struture this model-based thinking...
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+----
+
+::: {.column width="80%"}
+
+<br><br>
+
+::: {style="position: relative;"}
+![](img/imd_driver_cas.png){fig-align="center"}
+
+::: {style="position: absolute; left: 34%; top: 0%; width: 66%; height: 100%; background-color: rgba(255, 255, 255, 0.7);"}
+:::
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+::: {.column width="80%"}
+
+<br><br>
+
+::: {style="position: relative;"}
+![](img/imd_driver_cas.png){fig-align="center"}
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+<br><br>
+
+::: {.column width="80%"}
+
+::: {style="position: relative;"}
+![](img/freqs_imd.png){fig-align="center"}
+
+::: {style="position: absolute; left: 2%; top: 4%; width: 67%; height: 85%; border: 1px dashed #252525; border-radius: 5px;"}
+:::
+:::
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+----
+
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+
+::: {style="position: absolute; left: -01%; top: 28%; width: 90%; height: 100%; background-color: rgba(255, 255, 255, 0.8);"}
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+
+---
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+```{=html}
+<svg class="absolute" style="top:0; left:0; width:1050px; height:700px; pointer-events:none; overflow:visible;" viewBox="0 0 1050 700">
+  <defs>
+    <marker id="arrow-import" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#252525"/>
+    </marker>
+  </defs>
+  <path d="M 100 640 Q -50 685 0 535" fill="none" stroke="#252525" stroke-width="1.0" marker-end="url(#arrow-import)"/>
+  <text x="108" y="648" font-size="30" fill="#252525">importing effect</text>
+</svg>
+```
+
+::: footer
+&nbsp;
+:::
+
+
+
+
+---
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+![](img/sprawl.png){.absolute top=80 left=0 width="70%" style="transform: rotate(20deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br>
+**Rigour**
+:::
+
+::: {style="font-size: 90%; color: #252525"}
+-- Repeatable analysis plans <br>
+-- Known inference protocols <br>
+-- Expectations for size and stability of effects 
+
+
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #d3d3d3;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Richness**
+:::
+
+::: {style="font-size: 90%; ; color: #d3d3d3"}
+-- Evolving analysis plans <br>
+-- Informal inference (multiplicity) <br>
+-- Effects situated within descriptive context
+
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+---
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #f0f0f0;"}
+::: {style="font-size: 180%"}
+<br>
+**Rigour**
+:::
+
+::: {style="font-size: 90%; color: #252525"}
+-- Repeatable analysis plans <br>
+-- Known inference protocols <br>
+-- Expectations for size and stability of effects 
+
+
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Richness**
+:::
+
+::: {style="font-size: 90%; ; color: #d3d3d3"}
+-- Evolving analysis plans <br>
+-- Informal inference (multiplicity) <br>
+-- Effects situated within descriptive context
+
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+---
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #f0f0f0;"}
+::: {style="font-size: 180%"}
+<br>
+**Rigour**
+:::
+
+::: {style="font-size: 90%"}
+-- Repeatable analysis plans <br>
+-- Known inference protocols <br>
+-- Expectations for size and stability of effects 
+
+
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Richness**
+:::
+
+::: {style="font-size: 90%; color: #d3d3d3"}
+-- Evolving analysis plans <br>
+-- Informal inference (multiplicity) <br>
+-- Effects situated within descriptive context
+
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+---
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #f0f0f0;"}
+::: {style="font-size: 180%"}
+<br>
+**Rigour**
+:::
+
+::: {style="font-size: 90%"}
+-- Repeatable analysis plans <br>
+-- Known inference protocols <br>
+-- Expectations for size and stability of effects 
+
+
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Richness**
+:::
+
+::: {style="font-size: 90%"}
+-- Evolving analysis plans <br>
+-- Informal inference (multiplicity) <br>
+-- Effects situated within descriptive context
+
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+![](img/tmcf-team-turing.jpeg){.absolute top=80 left=0 width="60%"}
+![](img/challenge.png){.absolute top=50 left=580 width="45%" style="transform: rotate(20deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+::: footer
+&nbsp;
+:::
+---
+
+![](img/wide_Data_Analysis_front.png){.absolute top=50 left=0 width="45%" style="transform: rotate(15deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/wide_Data_Analysis_front.png){.absolute top=50 left=0 width="45%" style="transform: rotate(15deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+![](img/data_feminism.jpg){.absolute top=200 left=580 width="30%" style="transform: rotate(0deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+![](img/wide_Data_Analysis_front.png){.absolute top=50 left=0 width="45%" style="transform: rotate(15deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+![](img/wide_Data_Analysis-2.png){.absolute top=0 left=600 width="40%" style="transform: rotate(0deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Embracing weak inference in GIScience
+
+
+::: {.notes}
+
+Typical in a lot of Data Science-type work, certainly in geography, where repurposing data for analysis
+
+:::
+
+
+---

@@ -2,3 +2,7 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Large local-only files (not for the public repo)
+zurich/aalto2020-uncertainty.pdf
+zurich/uncertainty.pptx

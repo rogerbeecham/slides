@@ -1,0 +1,714 @@
+---
+title: "<span style='font-size:2.0em; font-weight: 600;'>Data Vis</span>"
+subtitle: "<span style='font-size:2.5em; font-weight: 700;'>*From [**communication**]{style='background: linear-gradient(to bottom, transparent 15%, #252525 15%, #252525 90%, transparent 90%); color:#f0f0f0; padding:0 0.25em;'} to [**analysis**]{style='background: linear-gradient(to bottom, transparent 15%, #d3d3d3 15%, #d3d3d3 90%, transparent 90%); color:#252525; padding:0 0.25em;'}*</span><br><span style='color:#525252; font-size:1.2em; font-weight: 500;'><br>30th September 2026</span>"
+format: 
+   revealjs:
+     transition: fade
+     theme: theme/slides-theme.scss
+     css: theme/style.css
+     footer: 'Roger Beecham | School of Geography'
+     mainfont: Jost
+     logo: ""
+---
+
+
+```{=html}
+<style>
+.flushright {
+   text-align: right;
+}
+</style>
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| eval: true
+#| classes: no-stripe
+library(gt)
+library(gtExtras)
+library(dplyr)
+library(readr)
+library(glue)
+library(purrr)
+library(stringr)
+```
+
+
+---
+
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #f0f0f0;"}
+::: {style="font-size: 180%"}
+<br>
+**Communication**
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Analysis**
+:::
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+<!-- # [**Communication**]{.comm} -->
+
+
+# {style="font-size: 2.5em;" data-background-color="#252525" color="#f0f0f0"}
+
+
+**Communication**
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/jbm_headshot.png){.absolute top=30 left=30 width="55%"}
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/nhyan_reifler.png){.absolute top=0 left=30 width="60%"}
+
+::: footer
+&nbsp;
+:::
+
+::: notes
+
+Presented a sample of right-leaning voters on certain hinge / divide issues (where there are misconceptions).
+And see how their responses changed when presented with facts, but under different presentational devices
+
+:::
+
+
+
+---
+
+
+![](img/charts_change_minds_step1.png){.absolute top=100 left=30 width="75%"}
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/charts_change_minds_step2.png){.absolute top=100 left=30 width="75%"}
+
+::: footer
+&nbsp;
+:::
+---
+
+![](img/charts_change_minds_step3.png){.absolute top=100 left=30 width="75%"}
+
+::: footer
+&nbsp;
+:::
+
+::: notes
+
+:::
+
+---
+
+
+![](img/charts_change_minds_step4.png){.absolute top=60 left=25 width="77%"}
+
+::: notes
+Make the case that charts change minds.
+Charts have authority
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+# {style="font-size: 2.5em;" data-background-color="#252525" color="#f0f0f0"}
+
+
+Charts change minds
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+![](img/book_cover.png){.absolute top=20 left=25 width="40%"}
+
+
+::: {.absolute bottom=320 right=250 style="text-align: right; font-size: 100%;"}
+`bit.ly/4nBUGBa`
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/cum_deaths_full.png){.absolute top=20 left=0 width="75%"}
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+### Data graphic 
+
+![](img/cum_deaths_initial.png){.absolute top=120 left=0 width="55%"}
+<!-- ![](img/cum_deaths_full.png){.absolute top=100 left=30 width="95%"} -->
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+### Data graphic > **visual communication**
+
+![](img/cum_deaths_initial.png){.absolute top=120 left=0 width="55%"}
+![](img/cum_deaths_full.png){.absolute top=120 left=500 width="55%"}
+<!-- ![](img/cum_deaths_full.png){.absolute top=100 left=30 width="95%"} -->
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+# {style="font-size: 2.5em;" data-background-color="#252525" color="#f0f0f0"}
+
+
+Charts change minds
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+
+![](img/flu_years1.png){.absolute top=20 left=0 width="65%"}
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/flu_years2.png){.absolute top=20 left=0 width="65%"}
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/flu_years3.png){.absolute top=20 left=0 width="75%"}
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/jbm-anim.gif){.absolute top=60 left=0 width="75%"}
+
+::: {.absolute bottom=20 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+
+# {style="font-size: 2.5em;" data-background-color="#252525" color="#f0f0f0"}
+
+
+::: {style="font-size: 0.8em;"}
+~~Charts change minds~~
+:::
+
+Charts have **authority**
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/vaccine_effect0_0.png){.absolute top=100 left=30 width="95%"}
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/vaccine_effect0_0.png){.absolute top=100 left=30 width="95%"}
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/vaccine_effect0.png){.absolute top=100 left=30 width="95%"}
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+---
+
+
+![](img/vaccine_effect.png){.absolute top=100 left=30 width="95%"}
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+# {style="font-size: 2.0em;" data-background-color="#252525" color="#f0f0f0"}
+
+Charts express things that words can't <br>
+-- risk and uncertainty
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/poll_waffle_title.png){.absolute top=30 left=20 width="85%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/poll_waffle.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+![](img/poll_theatre.png){.absolute top=30 left=20 width="85%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+
+![](img/waffle_ped_title.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/waffle_ped_title.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/waffle_ped.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+![](img/risk_theatre_ped.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/fivey.png){.absolute top=30 left=20 width="95%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+
+# {style="font-size: 2.5em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+**Analysis**
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+Charts reveal structure that 
+statistics miss
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+
+::: {.column width="80%"}
+![](img/anscombe_data.png){fig-align="center"}
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+::: {.column width="80%"}
+![](img/anscombe_data_stat.png){fig-align="center"}
+:::
+
+
+::: footer
+&nbsp;
+:::
+---
+
+::: {.column width="90%"}
+![](img/anscombe_plot1.png){fig-align="center"}
+:::
+
+::: footer
+&nbsp;
+:::
+---
+
+::: {.column width="90%"}
+![](img/anscombe_plot2.png){fig-align="center"}
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+::: {style="font-size: 0.7em;"}
+Charts reveal structure that <br>
+statistics miss
+:::
+
+<br>
+Spatial relations are especially difficult
+to express numerically
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/regional.png){.absolute top=0 left=50 width="52%"}
+
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+Radburn and Beecham 2021
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+![](img/regional_full.png){.absolute top=0 left=50 width="60%"}
+
+
+::: {.absolute bottom=50 right=0 style="text-align: right; font-size: 60%;"}
+Radburn and Beecham 2021
+:::
+
+
+::: notes
+32,844 neighbourhoods : constant size and with an approximate geographical arrangement
+
+Neighbourhoods are nested hierarchically, and this hierarchy is emphasized in our design
+
+allowing analysis within and between regions.
+
+rich patterns of continuity and discontinuity at multiple spatial scales –
+
+regions compared and and ranked according to deprivation (RQ1)
+
+high deprivation areas at the top of the graphic (northern regions); mid-purple representing mid-deprivation areas in most of the bottom right (London), and dark green representing the least deprived areas in the bottom middle (South East).
+
+London perhaps uniquely contains neighbourhoods that are socioeconomically diverse, and this diversity appears to have a regression-to-the-mean-type effect on its IMD scores. Also immediately obvious is the fact that deprivation concentrates geographically: areas of dark purple and dark green in contiguous blocks.
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+<!-- # {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+::: {style="font-size: 0.6em;"}
+Charts reveal structure that 
+statistics miss.
+:::
+
+
+<br>
+
+~~Spatial~~ Many relations are difficult
+to express statisticall
+
+::: footer
+&nbsp;
+:::
+
+--- -->
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+Charts invite model-based thinking
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/analysis1.png){.absolute top=80 left=450 width="55%"}
+![](img/analysis2.png){.absolute top=350 left=450 width="51%"}
+
+
+![](img/ga_twitter.png){.absolute top=0 left=0 width="40%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/stats19.png){.absolute top=100 left=0 width="50%"} 
+
+![](img/stats19_2.png){.absolute top=140 left=550 width="40%"} 
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/eugeni.png){.absolute top=40 left=30 width="80%" style="transform: rotate(0deg);"} 
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+<br><br>
+
+::: {.column width="80%"}
+
+![](img/freqs_imd.png){fig-align="center"}
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+----
+
+::: {.column width="80%"}
+
+<br><br>
+
+![](img/imd_driver_cas.png){fig-align="center"}
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+![](img/model_imd_location.png){.absolute top=10 left=0 width="70%"} 
+
+![](img/sprawl.png){.absolute .paper top=30 left=0 width="70%" style="transform: rotate(20deg);"}
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## {.margin-top data-state="no-footer" background-gradient="linear-gradient(to right, #252525 50%, #d3d3d3 50%)"}
+
+::: {.columns style="gap: 0;"}
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: right; padding-right: 0em; color: #f0f0f0;"}
+::: {style="font-size: 180%"}
+<br>
+**Communication**
+:::
+:::
+
+::: {.column style="flex: 0 0 50%; box-sizing: border-box; text-align: left; padding-left: 0em; color: #252525;"}
+::: {style="font-size: 180%"}
+<br><br><br>
+**Analysis**
+:::
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---

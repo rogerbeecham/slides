@@ -1,0 +1,182 @@
+---
+title: "<span style='font-size:.8em; font-weight: 500;'>STATS19 Road crash data</span>"
+subtitle: "<span style='font-size:2.0em; font-weight: 700;'>demo and research agenda</span><br><span style='color:#525252; font-size:1.2em; font-weight: 500;'><br>30th July 2026 </span>"
+format: 
+   revealjs:
+     transition: fade
+     theme: theme/slides-theme.scss
+     css: theme/style.css
+     footer: 'Roger Beecham | Robin Lovelace'
+     mainfont: Jost
+      
+---
+
+
+```{=html}
+<style>
+.flushright {
+   text-align: right;
+}
+</style>
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| eval: true
+#| classes: no-stripe
+library(gt)
+library(gtExtras)
+library(dplyr)
+library(readr)
+library(glue)
+library(purrr)
+library(stringr)
+```
+
+
+---
+
+
+
+![](img/stats19_form.png){.absolute top=10 left=0 width="50%"} 
+
+![](img/stats19_2.png){.absolute top=30 left=550 width="40%"} 
+
+
+::: {.notes}
+
+
+
+Stats19 the road safety dataset for UK
+
+:::
+
+---
+
+
+![](img/datasets.png){.absolute top=120 left=30 width="70%"} 
+
+
+::: {.notes}
+
+wide set of possibilities for analysis 
+
+:::
+
+---
+
+![](img/stats19.png){.absolute top=120 left=30 width="70%"} 
+
+
+::: {.notes}
+
+wide set of possibilities for analysis 
+
+:::
+
+---
+
+
+![](img/function.png){.absolute top=70 left=30 width="60%"} 
+
+::: {.notes}
+
+
+
+:::
+
+---
+
+[**denominators**]{.absolute top=250 left=100 style="font-size: 2.0em; color: #3d3d3d;"}
+
+
+
+---
+
+
+
+![](img/denom_1.png){.absolute top=70 left=30 width="60%"} 
+
+::: {.notes}
+
+denominator neglect
+
+:::
+---
+
+
+![](img/denom_1.png){.absolute top=70 left=30 width="60%"} 
+
+![](img/trends.png){.absolute top=40 left=500 width="50%" style="transform: rotate(15deg);"}
+
+::: {.notes}
+
+denominator neglect
+
+:::
+---
+
+![](img/denom_2.png){.absolute top=70 left=30 width="75%"} 
+
+---
+
+![](img/denom_2.png){.absolute top=70 left=30 width="75%"} 
+
+[**denominator neglect!**]{.absolute top=40 left=600 style="transform: rotate(15deg); font-size: 1.5em; color: #3d3d3d;"}
+
+
+---
+
+
+[**low frequency (idiosyncraric) events**]{.absolute top=250 left=100 style="font-size: 1.5em; color: #3d3d3d;"}
+
+
+::: {.notes}
+
+low frequency events : what is an appropriate scale of analysis of aggregation
+--> statistical approaches that use aleatory uncertainty (randomness)
+--> frequency framing --> fareham vs Oxgord
+
+:::
+---
+
+![](img/cars_crime_1.png){.absolute top=70 left=30 width="75%"} 
+
+---
+
+
+![](img/cars_crime_2.png){.absolute top=70 left=30 width="75%"} 
+
+---
+
+![](img/cars_crime_3.png){.absolute top=70 left=30 width="75%"} 
+
+---
+
+![](img/cars_crime_4.png){.absolute top=70 left=30 width="75%"} 
+
+---
+
+
+
+
+
+
+[**risk of 'wonky' inferences**]{.absolute top=250 left=100 style="font-size: 1.5em; color: #3d3d3d;"}
+
+::: {.notes}
+
+because crashes occur as a result of interacting conditioning context, once start to decompose any statistical summaries it is hard to separate out relative effect of factors on that context. 
+
+:::
+
+---
+
+![](img/analysis1.png){.absolute top=80 left=450 width="55%"}
+![](img/analysis2.png){.absolute top=350 left=450 width="51%"}
+
+
+![](img/ga_twitter.png){.absolute top=0 left=0 width="40%"}
+
+---

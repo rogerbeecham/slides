@@ -1,0 +1,1126 @@
+---
+title: "<span style='font-size:1.8em; font-weight: 600;'>Uncertainty Visualization</span>"
+subtitle: "<span style='font-size:2.0em; font-weight: 700;'>*From [representation]{.repr} and [communication]{.comm} to [analysis]{.anal}*</span>"
+format: 
+   revealjs:
+     transition: fade
+     width: 1280
+     height: 720
+     theme: theme/slides-theme.scss
+     css: theme/style.css
+     footer: 'Roger Beecham | School of Geography'
+     mainfont: Jost
+     logo: ""
+---
+
+
+```{=html}
+<style>
+.flushright {
+   text-align: right;
+}
+</style>
+```
+
+```{r}
+#| echo: false
+#| warning: false
+#| eval: true
+#| classes: no-stripe
+library(gt)
+library(gtExtras)
+library(dplyr)
+library(readr)
+library(glue)
+library(purrr)
+library(stringr)
+```
+
+
+
+---
+
+::: {style="font-size: 140%;"}
+
+::: {.callout-important icon=false}
+
+## Session outline
+
+
+
+* Uncertainty [representation]{.comm} 
+
+* Uncertainty [communication]{.comm} 
+
+* Uncertainty [analysis]{.anal}
+
+* [Break]{.no-bullet}
+
+* Activity
+
+:::
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+::: notes
+
+:::
+
+---
+
+::: {style="font-size: 140%;"}
+
+::: {.callout-important icon=false}
+
+## Session outline
+
+
+
+* Uncertainty [representation]{.comm} 
+
+* Uncertainty [communication]{.comm} 
+
+* ~~Uncertainty [analysis]{.anal}~~
+
+* [Break]{.no-bullet}
+
+* ~~Activity~~ Uncertainty [analysis]{.anal}
+
+:::
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+::: notes
+
+:::
+
+---
+
+::: {style="font-size: 140%;"}
+
+::: {.callout-important icon=false}
+
+## Session outline
+
+
+
+* Uncertainty [representation]{.comm} 
+
+* Uncertainty [communication]{.comm} 
+
+* ~~Uncertainty [analysis]{.anal}~~
+
+* [Break]{.no-bullet}
+
+* ~~Activity~~Uncertainty [analysis]{.anal}
+
+* Resources
+
+:::
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+::: notes
+
+:::
+
+---
+
+<!-- ## How uncertainty enters a data [analysis]{.anal}
+
+::: {.incremental}
+
+* **Measurement** Uncertainty<br>
+  *We’re not sure what the data are*
+
+* **Model** Uncertainty <br>
+  *We’re not sure how the data fit together*
+
+* **Forecast** Uncertainty <br>
+  *We’re not sure what will happen to the data next*
+
+* **Decision** Uncertainty <br>
+  *We’re not sure what to do with the data*
+
+:::
+
+
+
+::: footer
+&nbsp;
+::: -->
+
+
+<!-- 
+## What do we [communicate]{.comm}?
+
+::: {.incremental}
+
+<br>
+
+* Doubt
+* Risk (probability)
+* Variability
+* Error
+* Lack of Knowledge
+* Hedging
+* …
+
+
+::: footer
+&nbsp;
+::: -->
+
+
+<!-- # {style="font-size: 2.5em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Uncertainty visualization
+
+::: footer
+&nbsp;
+::: -->
+
+
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Uncertainty [representation]{.comm} 
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## What do we [represent]{.comm} and [communicate]{.comm}?
+
+
+<br>
+
+
+::: footer
+&nbsp;
+::: 
+
+---
+
+
+## What do we [represent]{.comm} and [communicate]{.comm}?
+
+
+<br>
+
+* Doubt
+* Risk (probability)
+* Variability
+* Error
+* Lack of Knowledge
+* Hedging
+* …
+
+
+::: footer
+&nbsp;
+::: 
+
+---
+
+
+![](img/uncertainty_zoo.png){width="76%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Matt Kay
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+# {style="font-size: 1.8em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+::: {.quote-comm}
+> *Things that are **not precise** should not be **encoded** with **symbols** that look precise.*
+:::
+
+
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Error cones in hurricane forecasts
+
+<br>
+
+![](img/cone_uncertainty.png){width="80%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 65%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## Error cones in hurricane forecasts
+
+<br>
+
+::: columns
+
+
+::: {.column width="40%"}
+
+
+::: {.quote-comm style="font-size: 80%;"}
+> *Things that are **not precise** should not be **encoded** with **symbols** that look precise.*
+
+:::
+
+::: {.fragment style="font-size: 600%; font-weight: 700; color:#525252; text-align: left; line-height: 1; margin-top: -0.1em;"}
+?
+:::
+
+:::
+
+::: {.column width="60%"}
+
+![](img/cone_uncertainty.png)
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+:::
+
+:::
+
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## [Visual variables]{.comm} for uncertainty representation
+
+<br>
+
+![](img/uncertainty_vars.png){.nostretch width="50%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Error cones in hurricane forecasts
+
+
+::: columns
+
+<br>
+
+::: {.column width="40%"}
+
+
+::: {.quote-comm style="font-size: 80%;"}
+> *Things that are **not precise** should not be **encoded** with **symbols** that look precise.*
+
+:::
+
+
+:::
+
+::: {.column width="60%"}
+
+![](img/cone_redesign_auth.png)
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## Error cones in hurricane forecasts
+
+
+::: columns
+
+<br>
+
+::: {.column width="40%"}
+
+
+![](img/uncertainty_vars.png){.nostretch width="100%" style="margin-bottom: 0;"}
+
+
+:::
+
+::: {.column width="60%"}
+
+![](img/cone_redesign_auth.png)
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+:::
+
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## [Symbolisation]{.comm} in uncertainty representation
+
+<br><br>
+![](img/sketchy.png){width="100%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Wood et al. 2012
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Representing [parameter]{.comm} uncertainty
+
+::: footer
+&nbsp;
+:::
+
+---
+
+<br><br>
+![](img/ggdist.png){width="80%" style="margin-bottom: 0;"}
+![](img/ggdist_logo.png){.absolute top=0 left=900 width="15%"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- https://mjskay.github.io/ggdist/
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+![](img/tidybayes.gif){width="80%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- https://mjskay.github.io/tidybayes/
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/analysis1.png){.absolute top=80 left=550 width="47%"}
+![](img/analysis2.png){.absolute top=350 left=550 width="43%"}
+
+
+![](img/ga_twitter.png){.absolute top=0 left=0 width="40%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+::: {.fragment}
+![](img/ksi_seq_1.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+![](img/ksi_seq_2.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+![](img/ksi_seq_3.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+![](img/ksi_seq_4.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+![](img/ksi_seq_5.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019]{style="font-size: 0.8em;"}
+
+![](img/ggdist_logo.png){.absolute top=80 left=1000 width="10%"}
+![](img/ksi_seq_6.png){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+# {style="font-size: 1.8em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+::: {.quote-comm}
+> *Things that are **not precise** should not be **encoded** with **symbols** that look precise.*
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+___
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019 &nbsp;&nbsp;&nbsp; [gradient plots]{.comm}]{style="font-size: 0.8em;"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## [Killed and seriously injured (KSI) in pedestrian crashes, 2019 &nbsp;&nbsp;&nbsp; [gradient plots]{.comm}]{style="font-size: 0.8em;"}
+
+
+![](img/ggdist_logo.png){.absolute top=80 left=1000 width="10%"}
+![](img/ksi_seq_7.png){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Uncertainty [communication]{.comm} 
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+![](img/jbm_headshot.png){.absolute top=30 left=800 width="35%"}
+
+
+
+![](img/cum_deaths_full.png){width="60%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- FT, repreoduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+### Data graphic 
+
+![](img/cum_deaths_initial.png){.absolute top=120 left=0 width="55%"}
+<!-- ![](img/cum_deaths_full.png){.absolute top=100 left=30 width="95%"} -->
+
+::: {.absolute bottom=20 left=0 style="text-align: left; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+### Data graphic > visual [communication]{.comm}
+
+![](img/cum_deaths_initial.png){.absolute top=120 left=0 width="55%"}
+![](img/cum_deaths_full.png){.absolute top=120 left=550 width="55%"}
+<!-- ![](img/cum_deaths_full.png){.absolute top=100 left=30 width="95%"} -->
+
+::: {.absolute bottom=20 left=0 style="text-align: left; font-size: 60%;"}
+FT reproduced via Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+![](img/538_map.png){width="100%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- FiveThirtyEight 2016 US Election Polling<br>
+
+:::
+
+::: footer
+&nbsp;
+:::
+
+
+
+<!-- ![](img/538_map.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- FiveThirtyEight 2016 US Election Forecast
+:::
+
+::: footer
+&nbsp;
+::: -->
+
+---
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+![](img/poll_waffle_title.png){width="85%" style="margin-bottom: 0;"}
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+![](img/poll_waffle.png){width="85%" style="margin-bottom: 0;"}
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+::: {style="position: relative; width: 85%;"}
+![](img/poll_theatre.png){width="100%" style="margin: 0;"}
+
+<!-- White covers, faded out in turn: Huffpost (right) shown first, then NYT (middle), then FiveThirtyEight (left) -->
+::: {.fragment .fade-out fragment-index=1 style="position: absolute; top: 0; left: 34%; width: 33%; height: 100%; background: #ffffff;"}
+:::
+
+::: {.fragment .fade-out fragment-index=2 style="position: absolute; top: 0; left: 0; width: 34%; height: 100%; background: #ffffff;"}
+:::
+:::
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025<br>
+&nbsp;&nbsp;&nbsp; Justin H. Gross, Washington Post, http://wapo.st/2fCYvDW
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+![](img/waffle_ped_title.png){width="85%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+![](img/waffle_ped.png){width="75%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+
+## Risk theatres  help [frequency framing]{.comm} 
+
+![](img/risk_theatre_ped.png){width="75%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- via Beecham 2025
+:::
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+![](img/jobs_report.png){width="60%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- Via NewYorkTimes
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/jobs_gif1.gif){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- Via NewYorkTimes
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/jobs_gif2.gif){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- Via NewYorkTimes
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+![](img/hops_abstract.png){.absolute .paper top=110 left=100 width="50%" style="transform: rotate(10deg);"}
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/flu_years1.png){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- John Burn-Murdoch, Financial Times<br>
+ &nbsp;&nbsp;&nbsp;reproduced in Beecham 2025
+:::
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/flu_years2.png){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- John Burn-Murdoch, Financial Times<br>
+ &nbsp;&nbsp;&nbsp;reproduced in Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/flu_years3.png){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- John Burn-Murdoch, Financial Times<br>
+ &nbsp;&nbsp;&nbsp;reproduced in Beecham 2025
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Animation helps us [experience]{.comm} uncertainty
+
+
+![](img/jbm-anim.gif){width="70%" style="margin-bottom: 0;"}
+
+::: {style="font-size: 60%; color:#525252; margin-top: -0.5em;"}
+-- John Burn-Murdoch, Financial Times
+:::
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## From data graphic > visual [communication]{.comm}
+
+![](img/fivey.png){.absolute top=80 left=0 width="70%"}
+
+
+::: footer
+&nbsp;
+:::
+
+
+---
+
+## {data-background-color="#f0f0f0"}
+
+::: {style="font-size: 2.5em; font-weight: 600; margin-top: 1.2em; color:#252525;"}
+Break
+:::
+
+```{=html}
+<!-- Countdown timer: click to start/pause, double-click to reset -->
+<div id="break-timer" data-minutes="15"
+     title="Click to start / pause · double-click to reset"
+     style="font-size: 4.5em; font-weight: 600; color: #252525; cursor: pointer;
+            font-variant-numeric: tabular-nums; line-height: 1.1; user-select: none;">15:00</div>
+<div id="break-timer-hint" style="font-size: 0.6em; color: #737373;">click to start</div>
+<script>
+(function () {
+  const el = document.getElementById('break-timer');
+  const hint = document.getElementById('break-timer-hint');
+  const total = parseInt(el.dataset.minutes, 10) * 60;
+  let remaining = total, timer = null, endAt = null;
+
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  function render() {
+    el.textContent = remaining > 0 ? fmt(remaining) : 'Welcome back';
+    el.style.color = remaining <= 60 ? 'var(--comm, #d9772f)' : '#252525';
+  }
+  function tick() {
+    remaining = Math.max(0, Math.round((endAt - Date.now()) / 1000));
+    render();
+    if (remaining === 0) { clearInterval(timer); timer = null; hint.textContent = 'double-click to reset'; }
+  }
+  el.addEventListener('click', () => {
+    if (remaining === 0) return;
+    if (timer) { clearInterval(timer); timer = null; hint.textContent = 'paused · click to resume'; }
+    else { endAt = Date.now() + remaining * 1000; timer = setInterval(tick, 250); hint.textContent = 'click to pause'; }
+  });
+  el.addEventListener('dblclick', () => {
+    clearInterval(timer); timer = null; remaining = total; render(); hint.textContent = 'click to start';
+  });
+  render();
+})();
+</script>
+```
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Uncertainty [analysis]{.anal} 
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## (Uncertainty) visualization is subjective
+
+![](img/fivey.png){.absolute top=80 left=0 width="70%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## But so is this...
+
+
+![](img/mrp_math.png){.absolute top=100 left=0 width="90%"}
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+
+## Aleatory and epistemic uncertainty
+
+
+![](img/polls_legend.png){.absolute top=100 left=850 width="10%"}
+
+::: {.column width="60%"}
+![](img/polls.png){fig-align="center"}
+:::
+
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Aleatory and epistemic uncertainty
+
+
+![](img/polls_legend.png){.absolute top=100 left=850 width="10%"}
+
+::: {.column width="60%"}
+![](img/polls.png){fig-align="center"}
+:::
+
+
+
+
+::: footer
+&nbsp;
+:::
+
+---
+
+## Aleatory and epistemic uncertainty <span style='font-size:0.45em; color:#737373; font-weight:400;'>[Beecham et al. 2026]</span> 
+
+![](img/wide_Data_Analysis_front.png){.absolute top=150 left=0 width="45%" style="transform: rotate(15deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+
+![](img/poll_comp.png){.absolute top=100 left=650 width="50%"}
+
+::: footer
+&nbsp;
+:::
+
+---
+
+{{< include _forking-paths.qmd >}}
+
+
+---
+
+
+## Multiverse analysis <span style='font-size:0.45em; color:#737373; font-weight:400;'>[Sarma et al. 2026]</span> {transition="none"}
+
+
+![](img/milliways.png){.absolute top=150 left=100 width="45%" style="transform: rotate(15deg);box-shadow: 8px 8px 20px rgba(0,0,0,0.35);"} 
+
+
+::: footer
+&nbsp;
+:::
+
+
+
+---
+
+
+
+
+# {style="font-size: 2.0em;" data-background-color="#f0f0f0" color="#252525"}
+
+
+Resources
+
+::: footer
+&nbsp;
+:::
+
+---

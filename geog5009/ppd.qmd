@@ -1,0 +1,541 @@
+---
+title: "<span style='font-size:1.2em; font-weight: 600'>GEOG5022</span> <br><span style='font-size:1.0em; font-weight: 600'>RI & RII</span> <br> <span style='font-size:.7em; font-weight: 400'></span>"
+subtitle: "<br><span style='color:#525252; font-size:1.3em;'>{tidyverse}<br> {simple features} <br> {ggplot2}</span>"
+format: 
+   revealjs:
+     transition: fade
+     theme: theme/slides-theme.scss
+     css: theme/style.css
+     footer: '[Roger Beecham](https://roger-beecham.com)'
+     mainfont: Avenir Book
+---
+
+
+<br>
+
+::: {style="font-size: 140%;"}
+
+::: {.callout-important icon=false}
+
+## Schedule
+
+
+* 1000 -- 1030 : Introduction
+
+* 1130 -- 1230 : Independent working + live demos 
+
+* 1230 -- 1330 : Lunch
+
+* 1330 -- 1530 : Independent working + live demos 
+
+* 1530 -- 1600 : Recap 
+
+
+:::
+
+:::
+
+---
+
+
+# Why *R* for (modern) data analysis?
+
+::: footer
+:::
+
+::: {.notes}
+
+Modern Data Analysis : what and why?
+
+:::
+
+
+
+::: footer
+:::
+
+
+---
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+<span style="font-size:0.8em;">
+1.  data gathering, preparation, and exploration; 
+</span>
+
+<span style="font-size:0.8em;">
+2.  data representation and transformation;
+</span>
+
+<span style="font-size:0.8em;">
+3.  computing with data;
+</span>
+
+<span style="font-size:0.8em;">
+4.  data visualization and presentation;
+</span>
+
+<span style="font-size:0.8em;">
+5.  data modelling;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective “science about data science”
+</span>
+
+
+<br>
+
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+
+::: footer
+:::
+
+---
+
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+<span style="font-size:0.8em;">
+1.  **data gathering, preparation, and exploration;**
+</span>
+
+<span style="font-size:0.8em;">
+2.  data representation and transformation;
+</span>
+
+<span style="font-size:0.8em;">
+3.  computing with data;
+</span>
+
+<span style="font-size:0.8em;">
+4.  data visualization and presentation;
+</span>
+
+<span style="font-size:0.8em;">
+5.  data modelling;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective “science about data science”
+</span>
+
+
+<br>
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+
+::: footer
+:::
+
+---
+
+
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+<span style="font-size:0.8em;">
+1.  data gathering, preparation, and exploration; 
+</span>
+
+<span style="font-size:0.8em;">
+2.  **data representation and transformation**;
+</span>
+
+<span style="font-size:0.8em;">
+3.  computing with data;
+</span>
+
+<span style="font-size:0.8em;">
+4.  data visualization and presentation;
+</span>
+
+<span style="font-size:0.8em;">
+5.  data modelling;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective “science about data science”
+</span>
+
+
+
+<br>
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+
+::: footer
+:::
+
+---
+
+
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+<span style="font-size:0.8em;">
+1.  data gathering, preparation, and exploration; 
+</span>
+
+<span style="font-size:0.8em;">
+2.  data representation and transformation;
+</span>
+
+<span style="font-size:0.8em;">
+3.  **computing with data**;
+</span>
+
+<span style="font-size:0.8em;">
+4.  data visualization and presentation;
+</span>
+
+<span style="font-size:0.8em;">
+5.  data modelling;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective “science about data science”
+</span>
+
+
+<br>
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+
+::: footer
+:::
+
+---
+
+
+
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+<span style="font-size:0.8em;">
+1.  data gathering, preparation, and exploration; 
+</span>
+
+<span style="font-size:0.8em;">
+2.  data representation and transformation;
+</span>
+
+<span style="font-size:0.8em;">
+3.  computing with data;
+</span>
+
+<span style="font-size:0.8em;">
+4.  data visualization and presentation;
+</span>
+
+<span style="font-size:0.8em;">
+5.  **data modelling**;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective **“science about data science”**
+</span>
+
+<br>
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+::: footer
+:::
+
+---
+
+
+<span style="font-size:1.3em;">
+Donoho 2017's **six key facets** of **data science**:
+</span>
+
+
+<span style="font-size:0.8em;">
+1.  data gathering, preparation, and exploration; 
+</span>
+
+<span style="font-size:0.8em;">
+2.  data representation and transformation;
+</span>
+
+<span style="font-size:0.8em;">
+3.  computing with data;
+</span>
+
+<span style="font-size:0.8em;color:#d03231;">
+4.  **data visualization and presentation**;
+</span>
+
+<span style="font-size:0.8em;">
+5.  data modelling;
+</span>
+
+<span style="font-size:0.8em;">
+6.  and a more introspective “science about data science” (All sessions)
+</span>
+
+
+<br>
+
+::: {style="font-size: 50%;"}
+Donoho, D. 2017. “50 Years of Data Science”, *Journal of Computational and Graphical Statistics*, 26 (6): 745–66. doi: [10.1080/10618600.2017.1384734](https://www.tandfonline.com/doi/full/10.1080/10618600.2017.1384734)
+:::
+
+::: footer
+:::
+
+---
+
+## Why visualization?
+
+::: footer
+:::
+
+---
+
+
+
+::: {.column width="80%"}
+![](img/anscombe_data.png){fig-align="center"}
+:::
+
+
+::: footer
+:::
+
+
+---
+
+::: {.column width="80%"}
+![](img/anscombe_data_stat.png){fig-align="center"}
+:::
+
+::: footer
+:::
+
+
+---
+
+::: {.column width="90%"}
+![](img/anscombe_plot1.png){fig-align="center"}
+:::
+
+::: footer
+:::
+
+
+---
+
+
+::: {.column width="90%"}
+![](img/anscombe_plot.png){fig-align="center"}
+:::
+
+::: footer
+:::
+
+
+---
+
+
+::: {.column width="90%"}
+![](img/anscombe_plot2.png){fig-align="center"}
+:::
+
+
+::: footer
+:::
+
+
+---
+
+
+
+<br>
+
+[`datasaurus`](https://itsalocke.com/datasaurus/) R package
+
+::: {.column width="85%"}
+![](img/datasaurus_dozen.gif){fig-align="center"}
+:::
+
+::: footer
+:::
+
+
+---
+
+
+
+![](img/vis4sds_book.png){fig-alt="vis4sds book screenshot." fig-align="left" width=50%}
+
+
+---
+
+## Why R?
+
+::: footer
+:::
+
+---
+
+
+<br>
+
+::: {.column width="70%"}
+![](img/why_r.png){fig-align="center"}
+:::
+
+
+::: footer
+:::
+
+---
+
+::: {.columns}
+
+::: {.column width="30%"}
+
+::: {style="font-size: 110%"}
+
+
+<br> > explore <span style='font-size:.8em; '>**~ EDA** </span> <br> > pre-register <br> > test <span style='font-size:.8em; '>**~ CDA** </span>
+
+<!-- ![](img/forking.png){.absolute top=250 left=0 width="30%"} -->
+
+:::
+
+
+
+:::
+
+::: {.column width="70%"}
+
+
+![](img/science_broken.png){.absolute top=250 left=350 width="45%"}
+![](img/forking.png){.absolute top=20 left=350 width="50%"}
+
+
+:::
+
+::: {.column width="40%"}
+
+
+::: {style="font-size: 130%"}
+
+
+:::
+
+:::
+
+:::
+
+::: footer
+:::
+
+---
+
+<br><br>
+
+> <span style="font-size:0.9em;"> **Reproducible research** is the idea that **data analyses**, and more generally, **scientific claims**, are published with their **data and software code** so that others may **verify** the **findings** and **build upon them**. </span>
+>
+> <span style="font-size:0.9em;"> Roger Peng, Jeff Leek and Brian Caffo </span>
+
+::: footer
+:::
+
+---
+
+
+::: {.columns}
+
+::: {.column width="35%"}
+
+<span style="font-size:.9em;">
+A reproducible research project should be accompanied with **code** and **data** that...
+</span>
+<br>
+
+:::
+
+:::
+
+---
+
+::: {.columns}
+
+::: {.column width="35%"}
+
+<span style="font-size:.9em;">
+A reproducible research project should be accompanied with **code** and **data** that...
+</span>
+<br>
+
+:::
+
+
+::: {.column width="65%"}
+
+<br><br><br><br>
+
+::: {.incremental}
+
+* <span style="font-size:1.0em;">Allow all published **tables** and **figures** to be regenerated </span> <br>
+* <span style="font-size:1.0em;">Does what it claims (the **code works**) </span> <br>
+* <span style="font-size:1.0em;">Can be justified and explained through **proper documentation**
+
+:::
+
+:::
+
+:::
+
+::: footer
+:::
+
+---
+
+<br>
+
+::: {.column width="85%"}
+![](img/quarto.png){fig-align="center"}
+:::
+
+
+::: footer
+:::
+
+---
+
+
+## GEOG5022 Materials
+
+---
+
+

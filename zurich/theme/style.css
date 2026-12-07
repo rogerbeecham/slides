@@ -1,0 +1,49 @@
+h1.title {
+  margin-bottom: 0;
+  background-image: url(../img/gridmappr.svg);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 250px, 250px;
+}
+
+title.slide {
+  text-align: left;
+}
+
+.no-footer .footer {
+  display: none;
+}
+
+/* Communication vs analysis: coloured key words (after Matt Kay's slide style) */
+:root {
+  --repr: #d9772f;   /* orange (same as communication) */
+  --comm: #d9772f;   /* warm orange */
+  --anal: #2f6db5;   /* blue */
+}
+
+.repr {
+  color: var(--repr);
+  font-weight: 700;
+}
+
+.comm {
+  color: var(--comm);
+  font-weight: 700;
+}
+
+.anal {
+  color: var(--anal);
+  font-weight: 700;
+}
+
+/* Quotations: black text, emphasised words in the section's accent colour.
+   Wrap a quote in ::: {.quote-comm} or ::: {.quote-anal} */
+.reveal .quote-comm blockquote,
+.reveal .quote-anal blockquote,
+.reveal .quote-comm blockquote p,
+.reveal .quote-anal blockquote p {
+  color: #000000;
+}
+
+.reveal .quote-comm blockquote strong { color: var(--comm); }
+.reveal .quote-anal blockquote strong { color: var(--anal); }
